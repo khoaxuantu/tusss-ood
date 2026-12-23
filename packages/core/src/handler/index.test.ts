@@ -60,7 +60,10 @@ class HandlerUpdate extends Handler<Context> {
 describe(Handler, () => {
   const user1 = new User(1, "User 1");
   const user2 = new User(2, "User 2");
-  const pipeline = new HandlerPipeline([new HandlerValidation(), new HandlerUpdate()]);
+  const pipeline: HandlerPipeline<Context> = new HandlerPipeline(Context, [
+    new HandlerValidation(),
+    new HandlerUpdate(),
+  ]);
 
   describe("connect", () => {
     it("should be like a chain of responsibilities", () => {
@@ -71,7 +74,7 @@ describe(Handler, () => {
 
   describe("handle", () => {
     it("should execute sequentially", async () => {
-      const ctx = new Context(
+      const ctx = pipeline.newContext(
         { id: 1, status: "processing" },
         new Result({
           data: new Transaction(1, user1, user2, 100),
@@ -83,7 +86,7 @@ describe(Handler, () => {
     });
 
     it("should terminate if there is termination in handlers' member", async () => {
-      const ctx = new Context(
+      const ctx = pipeline.newContext(
         { id: -1, status: "processing" },
         new Result({
           data: new Transaction(1, user1, user2, 100),

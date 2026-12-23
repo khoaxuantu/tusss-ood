@@ -1,5 +1,6 @@
 import { ErrorBase } from "../error";
 import { Result } from "../result";
+import { Constructor } from "../types";
 
 /**
  * Represents the execution context passed between handlers in a chain of responsibility.
@@ -24,7 +25,7 @@ export abstract class HandlerContext<TInput = any, TOutput extends Result<any> =
     this.output = output;
   }
 
-  /*
+  /**
    * An shorthand accessor for the error on the output.
    */
   get error(): ErrorBase | undefined {
@@ -163,14 +164,31 @@ export abstract class Handler<TContext extends HandlerContext = HandlerContext> 
  *
  * @template TContext - The context type extending {@link HandlerContext}.
  */
-export class HandlerPipeline<TContext extends HandlerContext = HandlerContext> {
+export class HandlerPipeline<
+  TContext extends HandlerContext = HandlerContext,
+  TContextClass extends Constructor<TContext> = Constructor<TContext>,
+> {
   /**
    * Creates a new handler pipeline. The constructor will connect the handlers in sequence.
    *
+   * @param ctxClass - The constructor of the context to be used by the pipeline.
    * @param handlers - An array of handlers to connect in sequence.
    */
-  constructor(readonly handlers: Handler<TContext>[]) {
+  constructor(
+    private readonly ctxClass: TContextClass,
+    readonly handlers: Handler<TContext>[],
+  ) {
     Handler.connect(this.handlers);
+  }
+
+  /**
+   * Creates a new context with the given inputs.
+   *
+   * @param inputs - The inputs to the context constructor.
+   * @returns A new context with the given inputs.
+   */
+  newContext(...inputs: ConstructorParameters<TContextClass>): TContext {
+    return new this.ctxClass(...inputs);
   }
 
   /**

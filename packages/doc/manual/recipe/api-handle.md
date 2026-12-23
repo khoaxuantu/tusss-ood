@@ -175,7 +175,7 @@ class BookingHandlerProvider {
   ) {}
 
   get mutation() {
-    return new HandlerPipeline<BookingMutationStatusContext>([
+    return new HandlerPipeline(BookingMutationStatusContext, [
       new BookingHandlerLoad(this.repository),
       new BookingHandlerCheck(),
       new BookingHandlerUpdate(this.repository, this.eventBus),
@@ -194,12 +194,10 @@ class BookingController {
   constructor(private readonly provider: BookingHandlerProvider) {}
 
   async mutateStatus(id: number, nextStatus: string) {
-    const ctx = new BookingMutationStatusContext(
-      { id, nextStatus },
-      new Result({ data: new Booking() }),
-    );
+    const handler = this.provider.mutation;
+    const ctx = handler.newContext({ id, nextStatus }, new Result({ data: new Booking() }));
 
-    await this.provider.mutation.handle(ctx);
+    await handler.handle(ctx);
 
     if (ctx.error) throw ctx.error.toHttpException();
 
@@ -229,24 +227,24 @@ class BookingController {
       private readonly repository: BookingRepository,
       private readonly eventBus: EventBus,
     ) {
-      this.mutation = new HandlerPipeline<BookingMutationStatusContext>([
+      this.mutation = new HandlerPipeline(BookingMutationStatusContext, [
         new BookingHandlerLoad(this.repository),
         new BookingHandlerCheck(),
         new BookingHandlerUpdate(this.repository, this.eventBus),
       ]);
 
-      this.delete = new HandlerPipeline<BookingDeleteContext>([
+      this.delete = new HandlerPipeline(BookingDeleteContext, [
         new BookingHandlerLoad(this.repository),
         new BookingHandlerCheck(),
         new BookingHandlerDelete(this.repository),
       ]);
 
-      this.create = new HandlerPipeline<BookingCreateContext>([
+      this.create = new HandlerPipeline(BookingCreateContext, [
         new BookingHandlerCheckConflict(this.repository),
         new BookingHandlerCreate(this.repository),
       ]);
 
-      this.filter = new HandlerPipeline<BookingFilterContext>([
+      this.filter = new HandlerPipeline(BookingFilterContext, [
         new BookingHandlerFilterCheck(),
         new BookingHandlerFilter(this.repository),
         new BookingHandlerPopulate(this.repository),

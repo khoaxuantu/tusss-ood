@@ -168,7 +168,7 @@
 <ul class="tsd-breadcrumb" aria-label="Breadcrumb">
 <li><a href="../../index-1/">index</a></li>
 <li><a href="" aria-current="page">HandlerPipeline</a></li></ul>
-<h1>Class HandlerPipeline&lt;TContext&gt;</h1></div>
+<h1>Class HandlerPipeline&lt;TContext, TContextClass&gt;</h1></div>
 <section class="tsd-panel tsd-comment">
 <div class="tsd-comment tsd-typography"><p>A helper class to provide pipeline interface for handlers.</p>
 </div></section>
@@ -177,9 +177,10 @@
 <ul class="tsd-type-parameter-list">
 <li><span id="tcontext"><span class="tsd-kind-type-parameter">TContext</span> <span class="tsd-signature-keyword">extends</span> <a href="../HandlerContext/" class="tsd-signature-type tsd-kind-class">HandlerContext</a> = <a href="../HandlerContext/" class="tsd-signature-type tsd-kind-class">HandlerContext</a></span>
 <div class="tsd-comment tsd-typography"><p>The context type extending <a href="../HandlerContext/" class="tsd-kind-class">HandlerContext</a>.</p>
-</div></li></ul></section><aside class="tsd-sources">
+</div></li>
+<li><span id="tcontextclass"><span class="tsd-kind-type-parameter">TContextClass</span> <span class="tsd-signature-keyword">extends</span> <a href="../Constructor/" class="tsd-signature-type tsd-kind-type-alias">Constructor</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#tcontext">TContext</a><span class="tsd-signature-symbol">&gt;</span> = <a href="../Constructor/" class="tsd-signature-type tsd-kind-type-alias">Constructor</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#tcontext">TContext</a><span class="tsd-signature-symbol">&gt;</span></span></li></ul></section><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/khoaxuantu/tusss-ood/tree/main/packages/core/src/handler/index.ts#L166" class="external" target="_blank">handler/index.ts:166</a></li></ul></aside>
+<li>Defined in <a href="https://github.com/khoaxuantu/tusss-ood/tree/main/packages/core/src/handler/index.ts#L167" class="external" target="_blank">handler/index.ts:167</a></li></ul></aside>
 <section class="tsd-panel-group tsd-index-group">
 <section class="tsd-panel tsd-index-panel">
 <details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../../assets/icons.svg#icon-chevronDown"></use></svg>
@@ -196,6 +197,7 @@
 <section class="tsd-index-section">
 <h3 class="tsd-index-heading tsd-anchor-link" id="methods">Methods<a href="#methods" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-index-list"><a href="#handle" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../../assets/icons.svg#icon-2048"></use></svg><span>handle</span></a>
+<a href="#newcontext" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../../assets/icons.svg#icon-2048"></use></svg><span>new<wbr/>Context</span></a>
 </div></section></div></details></section></section>
 <details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-Constructors"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../../assets/icons.svg#icon-chevronDown"></use></svg>
 <h2 class="tsd-anchor-link" id="constructors-1">Constructors<a href="#constructors-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
@@ -204,7 +206,7 @@
 <h3 class="tsd-anchor-link" id="constructor"><span>constructor</span><a href="#constructor" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
 <li class="">
-<div class="tsd-signature tsd-anchor-link" id="constructorhandlerpipeline"><span class="tsd-signature-keyword">new</span> <span class="tsd-kind-constructor-signature">HandlerPipeline</span><span class="tsd-signature-symbol">&lt;</span><br/>    <a class="tsd-signature-type tsd-kind-type-parameter" href="#constructorhandlerpipelinetcontext">TContext</a> <span class="tsd-signature-keyword">extends</span> <a href="../HandlerContext/" class="tsd-signature-type tsd-kind-class">HandlerContext</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">,</span> <a href="../Result/" class="tsd-signature-type tsd-kind-class">Result</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">&gt;</span> <span class="tsd-signature-symbol">=</span> <a href="../HandlerContext/" class="tsd-signature-type tsd-kind-class">HandlerContext</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">,</span> <a href="../Result/" class="tsd-signature-type tsd-kind-class">Result</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">handlers</span><span class="tsd-signature-symbol">:</span> <a href="../Handler/" class="tsd-signature-type tsd-kind-class">Handler</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#tcontext">TContext</a><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="" class="tsd-signature-type tsd-kind-class">HandlerPipeline</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#tcontext">TContext</a><span class="tsd-signature-symbol">&gt;</span><a href="#constructorhandlerpipeline" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-signature tsd-anchor-link" id="constructorhandlerpipeline"><span class="tsd-signature-keyword">new</span> <span class="tsd-kind-constructor-signature">HandlerPipeline</span><span class="tsd-signature-symbol">&lt;</span><br/>    <a class="tsd-signature-type tsd-kind-type-parameter" href="#constructorhandlerpipelinetcontext">TContext</a> <span class="tsd-signature-keyword">extends</span> <a href="../HandlerContext/" class="tsd-signature-type tsd-kind-class">HandlerContext</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">,</span> <a href="../Result/" class="tsd-signature-type tsd-kind-class">Result</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">&gt;</span> <span class="tsd-signature-symbol">=</span> <a href="../HandlerContext/" class="tsd-signature-type tsd-kind-class">HandlerContext</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">,</span> <a href="../Result/" class="tsd-signature-type tsd-kind-class">Result</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">,</span><br/>    <a class="tsd-signature-type tsd-kind-type-parameter" href="#constructorhandlerpipelinetcontextclass">TContextClass</a> <span class="tsd-signature-keyword">extends</span> <a href="../Constructor/" class="tsd-signature-type tsd-kind-type-alias">Constructor</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#tcontext">TContext</a><span class="tsd-signature-symbol">&gt;</span> <span class="tsd-signature-symbol">=</span> <a href="../Constructor/" class="tsd-signature-type tsd-kind-type-alias">Constructor</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#tcontext">TContext</a><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">ctxClass</span><span class="tsd-signature-symbol">:</span> <a class="tsd-signature-type tsd-kind-type-parameter" href="#tcontextclass">TContextClass</a><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">handlers</span><span class="tsd-signature-symbol">:</span> <a href="../Handler/" class="tsd-signature-type tsd-kind-class">Handler</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#tcontext">TContext</a><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="" class="tsd-signature-type tsd-kind-class">HandlerPipeline</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#tcontext">TContext</a><span class="tsd-signature-symbol">,</span> <a class="tsd-signature-type tsd-kind-type-parameter" href="#tcontextclass">TContextClass</a><span class="tsd-signature-symbol">&gt;</span><a href="#constructorhandlerpipeline" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../../assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description">
 <div class="tsd-comment tsd-typography"><p>Creates a new handler pipeline. The constructor will connect the handlers in sequence.</p>
 </div>
@@ -213,16 +215,20 @@
 <ul class="tsd-type-parameter-list">
 <li><span id="constructorhandlerpipelinetcontext"><span class="tsd-kind-type-parameter">TContext</span> <span class="tsd-signature-keyword">extends</span> <a href="../HandlerContext/" class="tsd-signature-type tsd-kind-class">HandlerContext</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">,</span> <a href="../Result/" class="tsd-signature-type tsd-kind-class">Result</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">&gt;</span> = <a href="../HandlerContext/" class="tsd-signature-type tsd-kind-class">HandlerContext</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">,</span> <a href="../Result/" class="tsd-signature-type tsd-kind-class">Result</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">&gt;</span></span>
 <div class="tsd-comment tsd-typography"><p>The context type extending <a href="../HandlerContext/" class="tsd-kind-class">HandlerContext</a>.</p>
-</div></li></ul></section>
+</div></li>
+<li><span id="constructorhandlerpipelinetcontextclass"><span class="tsd-kind-type-parameter">TContextClass</span> <span class="tsd-signature-keyword">extends</span> <a href="../Constructor/" class="tsd-signature-type tsd-kind-type-alias">Constructor</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#tcontext">TContext</a><span class="tsd-signature-symbol">&gt;</span> = <a href="../Constructor/" class="tsd-signature-type tsd-kind-type-alias">Constructor</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#tcontext">TContext</a><span class="tsd-signature-symbol">&gt;</span></span></li></ul></section>
 <div class="tsd-parameters">
 <h4 class="tsd-parameters-title">Parameters</h4>
 <ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">ctxClass</span>: <a class="tsd-signature-type tsd-kind-type-parameter" href="#tcontextclass">TContextClass</a></span>
+<div class="tsd-comment tsd-typography"><p>The constructor of the context to be used by the pipeline.</p>
+</div></li>
 <li><span><span class="tsd-kind-parameter">handlers</span>: <a href="../Handler/" class="tsd-signature-type tsd-kind-class">Handler</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#tcontext">TContext</a><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">[]</span></span>
 <div class="tsd-comment tsd-typography"><p>An array of handlers to connect in sequence.</p>
 </div></li></ul></div>
-<h4 class="tsd-returns-title">Returns <a href="" class="tsd-signature-type tsd-kind-class">HandlerPipeline</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#tcontext">TContext</a><span class="tsd-signature-symbol">&gt;</span></h4><aside class="tsd-sources">
+<h4 class="tsd-returns-title">Returns <a href="" class="tsd-signature-type tsd-kind-class">HandlerPipeline</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#tcontext">TContext</a><span class="tsd-signature-symbol">,</span> <a class="tsd-signature-type tsd-kind-type-parameter" href="#tcontextclass">TContextClass</a><span class="tsd-signature-symbol">&gt;</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/khoaxuantu/tusss-ood/tree/main/packages/core/src/handler/index.ts#L172" class="external" target="_blank">handler/index.ts:172</a></li></ul></aside></div></li></ul></section></section></details>
+<li>Defined in <a href="https://github.com/khoaxuantu/tusss-ood/tree/main/packages/core/src/handler/index.ts#L177" class="external" target="_blank">handler/index.ts:177</a></li></ul></aside></div></li></ul></section></section></details>
 <details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-Properties"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../../assets/icons.svg#icon-chevronDown"></use></svg>
 <h2 class="tsd-anchor-link" id="properties-1">Properties<a href="#properties-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
 <section>
@@ -232,7 +238,7 @@
 <div class="tsd-comment tsd-typography"><p>An array of handlers to connect in sequence.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/khoaxuantu/tusss-ood/tree/main/packages/core/src/handler/index.ts#L172" class="external" target="_blank">handler/index.ts:172</a></li></ul></aside></section></section></details>
+<li>Defined in <a href="https://github.com/khoaxuantu/tusss-ood/tree/main/packages/core/src/handler/index.ts#L179" class="external" target="_blank">handler/index.ts:179</a></li></ul></aside></section></section></details>
 <details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-Methods"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../../assets/icons.svg#icon-chevronDown"></use></svg>
 <h2 class="tsd-anchor-link" id="methods-1">Methods<a href="#methods-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
 <section>
@@ -253,7 +259,25 @@
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#tcontext">TContext</a><span class="tsd-signature-symbol">&gt;</span></h4><p>A promise that resolves when this pipeline and any subsequent handlers complete.</p>
 <aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/khoaxuantu/tusss-ood/tree/main/packages/core/src/handler/index.ts#L182" class="external" target="_blank">handler/index.ts:182</a></li></ul></aside></div></li></ul></section></section></details></div>
+<li>Defined in <a href="https://github.com/khoaxuantu/tusss-ood/tree/main/packages/core/src/handler/index.ts#L200" class="external" target="_blank">handler/index.ts:200</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="newcontext"><span>new<wbr/>Context</span><a href="#newcontext" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="newcontext-1"><span class="tsd-kind-call-signature">newContext</span><span class="tsd-signature-symbol">(</span><span class="tsd-signature-symbol">...</span><span class="tsd-kind-parameter">inputs</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">ConstructorParameters</span><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#tcontextclass">TContextClass</a><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a class="tsd-signature-type tsd-kind-type-parameter" href="#tcontext">TContext</a><a href="#newcontext-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>Creates a new context with the given inputs.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">Parameters</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-signature-symbol">...</span><span class="tsd-kind-parameter">inputs</span>: <span class="tsd-signature-type">ConstructorParameters</span><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#tcontextclass">TContextClass</a><span class="tsd-signature-symbol">&gt;</span></span>
+<div class="tsd-comment tsd-typography"><p>The inputs to the context constructor.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">Returns <a class="tsd-signature-type tsd-kind-type-parameter" href="#tcontext">TContext</a></h4><p>A new context with the given inputs.</p>
+<aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/khoaxuantu/tusss-ood/tree/main/packages/core/src/handler/index.ts#L190" class="external" target="_blank">handler/index.ts:190</a></li></ul></aside></div></li></ul></section></section></details></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">
@@ -273,7 +297,7 @@
 <details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-Properties"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../../assets/icons.svg#icon-chevronDown"></use></svg>Properties</summary>
 <div><a href="#handlers"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../../assets/icons.svg#icon-1024"></use></svg><span>handlers</span></a></div></details>
 <details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-Methods"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../../assets/icons.svg#icon-chevronDown"></use></svg>Methods</summary>
-<div><a href="#handle"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../../assets/icons.svg#icon-2048"></use></svg><span>handle</span></a></div></details></div></details></div>
+<div><a href="#handle"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../../assets/icons.svg#icon-2048"></use></svg><span>handle</span></a><a href="#newcontext"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../../assets/icons.svg#icon-2048"></use></svg><span>new<wbr/>Context</span></a></div></details></div></details></div>
 <div class="site-menu">
 <nav id="tsd-sidebar-links" class="tsd-navigation"><a href="https://github.com/khoaxuantu/tusss-ood" class="tsd-nav-link">GitHub</a><a href="https://xuankhoatu.com/about" class="tsd-nav-link">About Me</a></nav>
 <nav class="tsd-navigation"><a href="../../modules.html">@tusss/ood</a>
