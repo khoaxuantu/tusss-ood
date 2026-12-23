@@ -236,9 +236,6 @@ importers:
       '@types/bun':
         specifier: ^1.5.0
         version: 1.5.0
-      bun-plugin-dtsx:
-        specifier: ^0.11.38
-        version: 0.11.38
       rimraf:
         specifier: ^6.1.6
         version: 6.1.6
@@ -287,15 +284,6 @@ packages:
 
   '@cacheable/utils@2.5.2':
     resolution: {integrity: sha512-tg+/fHidqcD3cDa1n3CzrGjCVL9UzxP4UORvMgNtR1qSa3k95v8qkD3JfigHJwkoyec3ewI4pDlSIvWbs709pQ==}
-
-  '@dtsx/dtsx@0.11.38':
-    resolution: {integrity: sha512-ZNc+6v59/zcGyYZd/0Yzs4/S6ajvu1das4Pn+WowKdlT9kwcnk5BpVfbfGRDe/AljG83MAnGA/dNZCIvQ/hePA==}
-    hasBin: true
-    peerDependencies:
-      prettier: ^3.9.10
-    peerDependenciesMeta:
-      prettier:
-        optional: true
 
   '@eslint-community/eslint-utils@4.10.1':
     resolution: {integrity: sha512-cuadcxVFE8sDK6iWJbs8Sn0av2Nrh2QSGQhVlBW9AaAHqHwjWsZHT8LJ4hFGPh7ASBV2deFdM7H/DPjulmh8rg==}
@@ -806,9 +794,6 @@ packages:
   brace-expansion@5.1.6:
     resolution: {integrity: sha512-5lEFQ+l0ycwynRkc7f9Cny32Pe2tmBvE2G7qtlXR+bFo270j9N0v5pUDuJQDzbzFPwVjEEijs70FMeAnv4bsSw==}
     engines: {node: 20 || >=22}
-
-  bun-plugin-dtsx@0.11.38:
-    resolution: {integrity: sha512-gMYc7jSz3NT9oEiOlF27V5QI6gnWR48w8FRMNLu7ZkLYAc3ZLMRSuL4pVO7UB9tYHR9doLUp8w5mrycvx27wzw==}
 
   bun-types@1.5.0:
     resolution: {integrity: sha512-HRxf3tNMrtEtkN0nxmBQYyMGxXufB67mFDxuDqxjvBsPsl7w1sdegPZbB7m8I57YhK+wMCNQt3yaKI4NFATr6w==}
@@ -1387,8 +1372,6 @@ snapshots:
       hashery: 3.0.6
       keyv: 5.6.0
 
-  '@dtsx/dtsx@0.11.38': {}
-
   '@eslint-community/eslint-utils@4.10.1(eslint@10.17.0)':
     dependencies:
       eslint: 10.17.0
@@ -1812,12 +1795,6 @@ snapshots:
   brace-expansion@5.1.6:
     dependencies:
       balanced-match: 4.0.4
-
-  bun-plugin-dtsx@0.11.38:
-    dependencies:
-      '@dtsx/dtsx': 0.11.38
-    transitivePeerDependencies:
-      - prettier
 
   bun-types@1.5.0:
     dependencies:

@@ -1,5 +1,3 @@
-import dts from "bun-plugin-dtsx";
-
 async function build() {
   await Bun.build({
     entrypoints: ["./src/index.ts"],
@@ -9,12 +7,7 @@ async function build() {
     minify: true,
     format: "esm",
     tsconfig: "./d.tsconfig.json",
-    plugins: [
-      dts({
-        keepComments: true,
-        tsconfigPath: "./d.tsconfig.json",
-      }),
-    ],
+    dts: true,
   });
 
   await Bun.build({
