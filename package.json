@@ -19,11 +19,11 @@
   ],
   "author": "Xuan Khoa Tu Nguyen",
   "license": "MIT",
-  "packageManager": "pnpm@12.6.0",
+  "packageManager": "pnpm@12.30.1",
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "eslint": "^10.11.0",
-    "globals": "^17.12.0",
-    "typescript-eslint": "^8.70.1"
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "typescript-eslint": "^8.77.0"
   }
 }
