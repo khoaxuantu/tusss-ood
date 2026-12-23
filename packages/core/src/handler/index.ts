@@ -4,34 +4,6 @@ import { Result } from "../result";
 /**
  * Represents the execution context passed between handlers in a chain of responsibility.
  *
- * @deprecated This interface has to explicitly define the output and error.
- * We should utilize {@link Result} on the output by using {@link HandlerContext} instead.
- *
- * @todo This interface is going to be removed in v2.
- *
- * @template TInput - The type of the input data. Defaults to `any`.
- * @template TOutput - The type of the output data. Defaults to `any`.
- */
-export interface IHandlerContext<TInput = any, TOutput = any> {
-  /**
-   * The input payload provided to the chain.
-   */
-  input: TInput;
-
-  /**
-   * The output data produced or modified along the chain.
-   */
-  output: TOutput;
-
-  /**
-   * An optional error instance indicating a failure or triggering termination in the chain.
-   */
-  error?: ErrorBase;
-}
-
-/**
- * Represents the execution context passed between handlers in a chain of responsibility.
- *
  * @template TInput - The type of the input data. Defaults to `any`.
  * @template TOutput - The type of the output data. Defaults to `Result<any>`
  *
@@ -70,7 +42,7 @@ export abstract class HandlerContext<TInput = any, TOutput extends Result<any> =
  * Handlers can process incoming context, mutate output, flag errors, and forward
  * execution to the next handler in the chain.
  *
- * @template TContext - The context type extending {@link IHandlerContext}. Defaults to {@link IHandlerContext}.
+ * @template TContext - The context type extending {@link HandlerContext}. Defaults to {@link HandlerContext}.
  *
  * @example
  * Chaining a validation handler and an update handler through a shared context
@@ -157,7 +129,7 @@ export abstract class HandlerContext<TInput = any, TOutput extends Result<any> =
  * console.log(ctx.output.authenticated); // true
  * ```
  */
-export abstract class Handler<TContext extends IHandlerContext = IHandlerContext> {
+export abstract class Handler<TContext extends HandlerContext = HandlerContext> {
   /**
    * Links a list of handlers sequentially by setting each handler's {@link next} property
    * to the subsequent handler in the array.
@@ -189,9 +161,9 @@ export abstract class Handler<TContext extends IHandlerContext = IHandlerContext
 /**
  * A helper class to provide pipeline interface for handlers.
  *
- * @template TContext - The context type extending {@link IHandlerContext}.
+ * @template TContext - The context type extending {@link HandlerContext}.
  */
-export class HandlerPipeline<TContext extends IHandlerContext = IHandlerContext> {
+export class HandlerPipeline<TContext extends HandlerContext = HandlerContext> {
   /**
    * Creates a new handler pipeline. The constructor will connect the handlers in sequence.
    *
